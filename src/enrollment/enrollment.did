@@ -1,0 +1,25 @@
+type Enrollment = record {
+  id: nat64;
+  course_id: nat64;
+  student: principal;
+  enrolled_at_ns: nat64;
+  progress: record { completed_units: vec nat32; percent: nat8 };
+  completed: bool;
+  final_grade: opt text;
+};
+
+type Page_Enrollment = record {
+  items: vec Enrollment;
+  next_offset: opt nat64;
+  total: nat64;
+};
+
+service : {
+  init: (opt principal, opt principal, opt principal) -> ();
+  set_endpoints: (opt principal, opt principal) -> ();
+  enroll: (nat64) -> (nat64);
+  record_progress: (nat64, vec nat32, nat8) -> ();
+  set_final_grade: (nat64, text) -> ();
+  get_enrollment: (nat64) -> (opt Enrollment) query;
+  list_my_enrollments: (opt nat64, opt nat64) -> (Page_Enrollment) query;
+}

@@ -1,19 +1,31 @@
 {
   "canisters": {
-    "BSB_project_backend": {
-      "candid": "src/BSB_project_backend/BSB_project_backend.did",
-      "package": "BSB_project_backend",
-      "type": "rust"
+    "governance_bridge": {
+      "type": "rust",
+      "package": "governance_bridge",
+      "candid": "src/governance_bridge/governance_bridge.did"
     },
-    "BSB_project_frontend": {
-      "dependencies": [
-        "BSB_project_backend"
-      ],
-      "source": [
-        "src/BSB_project_frontend/dist"
-      ],
+    "course_registry": {
+      "type": "rust",
+      "package": "course_registry",
+      "candid": "src/course_registry/course_registry.did"
+    },
+    "enrollment": {
+      "type": "rust",
+      "package": "enrollment",
+      "candid": "src/enrollment/enrollment.did"
+    },
+    "certification": {
+      "type": "rust",
+      "package": "certification",
+      "candid": "src/certification/certification.did"
+    },
+    "frontend": {
       "type": "assets",
-      "workspace": "BSB_project_frontend"
+      "source": ["src/frontend/dist"],
+      "build": [
+        "bash -lc \"cd src/frontend && npm ci && npm run build\""
+      ]
     }
   },
   "defaults": {

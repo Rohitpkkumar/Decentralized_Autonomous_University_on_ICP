@@ -1,0 +1,29 @@
+type Certificate = record {
+  id: nat64;
+  owner: principal;
+  meta: record {
+    course_id: nat64;
+    student: principal;
+    issued_at_ns: nat64;
+    grade: opt text;
+    issuer: principal;
+  };
+  revoked: bool;
+};
+
+type Page_Certificate = record {
+  items: vec Certificate;
+  next_offset: opt nat64;
+  total: nat64;
+};
+
+service : {
+  init: (opt principal, opt principal, opt principal) -> ();
+  set_endpoints: (opt principal, opt principal) -> ();
+  mint_for_enrollment: (record { enrollment_id: nat64; grade: opt text }) -> (nat64);
+  transfer_to: (nat64, principal) -> ();
+  revoke: (nat64) -> ();
+  get_certificate: (nat64) -> (opt Certificate) query;
+  list_my_certificates: (opt nat64, opt nat64) -> (Page_Certificate) query;
+verify_certificate: (nat64) -> (opt record { owner: principal; student: principal; revoked: bool; issued_at_ns: nat64; grade: opt text }) query;
+}

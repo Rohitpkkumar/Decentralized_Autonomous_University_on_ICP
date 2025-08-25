@@ -1,0 +1,34 @@
+type Principal = principal;
+
+type CourseMeta = record {
+  title: text;
+  description: text;
+  category: text;
+  tags: vec text;
+  syllabus: vec text;
+  instructor_principals: vec principal;
+  enrollment_fee_e8s: nat64;
+  active: bool;
+};
+
+type ProposalPayload =
+  variant {
+    CreateCourse: CourseMeta;
+    UpdateCourse: record { course_id: nat64; meta: CourseMeta };
+AddInstructor: record { course_id: nat64; instructor: principal };
+    ChangeCurriculum: record { course_id: nat64; syllabus: vec text };
+    BudgetSpend: record { amount_e8s: nat64; memo: text };
+    CertPolicyChange: record { course_id: nat64; policy_note: text };
+    MintCertificate: record { enrollment_id: nat64; grade: opt text };
+  };
+
+type ExecuteResult = record { ok: bool; message: text };
+
+service : {
+  init: (opt principal) -> ();
+  set_endpoints: (opt principal, opt principal, opt principal) -> ();
+  rotate_admin: (principal) -> ();
+  allow_governance: (principal) -> ();
+  get_state: () -> (opt principal, opt principal, opt principal, principal, vec principal) query;
+  execute: (ProposalPayload) -> (ExecuteResult);
+}

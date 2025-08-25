@@ -1,0 +1,38 @@
+type Principal = principal;
+
+type CourseMeta = record {
+  title: text;
+  description: text;
+  category: text;
+  tags: vec text;
+  syllabus: vec text;
+  instructor_principals: vec principal;
+  enrollment_fee_e8s: nat64;
+  active: bool;
+};
+
+type Course = record {
+  id: nat64;
+  meta: CourseMeta;
+  created_by: principal;
+  created_at_ns: nat64;
+  updated_at_ns: nat64;
+  version: nat64;
+};
+
+type Page_Course = record {
+  items: vec Course;
+  next_offset: opt nat64;
+  total: nat64;
+};
+
+service : {
+  init: (opt principal, opt principal) -> ();
+  set_governance_bridge: (principal) -> ();
+  create_course: (record { meta: CourseMeta }) -> (nat64);
+  update_course: (record { course_id: nat64; meta: CourseMeta }) -> ();
+add_instructor: (record { course_id: nat64; instructor: principal }) -> ();
+  change_curriculum: (record { course_id: nat64; syllabus: vec text }) -> ();
+  get_course: (nat64) -> (opt Course) query;
+  list_courses: (opt nat64, opt nat64, opt bool) -> (Page_Course) query;
+}
